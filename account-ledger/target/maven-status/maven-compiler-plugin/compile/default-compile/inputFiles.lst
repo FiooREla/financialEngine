@@ -1,0 +1,9 @@
+D:\Programacion\financial-engine\account-ledger\src\main\java\com\bank\financialengine\ledger\application\service\LedgerApplicationService.java
+D:\Programacion\financial-engine\account-ledger\src\main\java\com\bank\financialengine\ledger\domain\exception\AccountNotFoundException.java
+D:\Programacion\financial-engine\account-ledger\src\main\java\com\bank\financialengine\ledger\domain\exception\DuplicateTransactionException.java
+D:\Programacion\financial-engine\account-ledger\src\main\java\com\bank\financialengine\ledger\domain\exception\InsufficientFundsException.java
+D:\Programacion\financial-engine\account-ledger\src\main\java\com\bank\financialengine\ledger\domain\model\Account.java
+D:\Programacion\financial-engine\account-ledger\src\main\java\com\bank\financialengine\ledger\domain\model\TransactionalRecord.java
+D:\Programacion\financial-engine\account-ledger\src\main\java\com\bank\financialengine\ledger\domain\repository\AccountRepository.java
+D:\Programacion\financial-engine\account-ledger\src\main\java\com\bank\financialengine\ledger\domain\repository\TransactionalRecordRepository.java
+D:\Programacion\financial-engine\account-ledger\src\main\java\com\bank\financialengine\ledger\infrastructure\adapter\grpc\LedgerGrpcAdapter.java

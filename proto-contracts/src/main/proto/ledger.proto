@@ -1,0 +1,74 @@
+syntax = "proto3";
+
+package com.bank.financialengine.ledger;
+
+option java_multiple_files = true;
+option java_package = "com.bank.financialengine.ledger";
+option java_outer_classname = "LedgerProto";
+
+enum LedgerErrorCode {
+  LEDGER_ERROR_UNSPECIFIED = 0;
+  INSUFFICIENT_FUNDS = 1;
+  ACCOUNT_NOT_FOUND = 2;
+  DUPLICATE_TRANSACTION = 3;
+  INVALID_AMOUNT = 4;
+  SYSTEM_ERROR = 5;
+  SIMULATED_FAILURE = 6;
+}
+
+message Money {
+  int64 amount_cents = 1;
+  string currency_code = 2; //  "USD", "EUR"
+}
+
+
+message ReserveRequest {
+  string transaction_id = 1;
+  string source_account_id = 2;
+  Money amount = 3;
+}
+
+message ReserveResponse {
+  bool success = 1;
+  string transaction_id = 2;
+  string status = 3; //  STATUS_RESERVED, STATUS_FAILED
+  LedgerErrorCode error_code = 4;
+  string message = 5;
+}
+
+
+message ConfirmRequest {
+  string transaction_id = 1;
+  string source_account_id = 2;
+  string destination_account_id = 3;
+  Money amount = 4;
+}
+
+message ConfirmResponse {
+  bool success = 1;
+  string transaction_id = 2;
+  string status = 3; // STATUS_CONFIRMED, STATUS_FAILED
+  LedgerErrorCode error_code = 4;
+  string message = 5;
+}
+
+
+message CompensateRequest {
+  string transaction_id = 1;
+  string source_account_id = 2;
+}
+
+message CompensateResponse {
+  bool success = 1;
+  string transaction_id = 2;
+  string status = 3; // e.g., STATUS_COMPENSATED, STATUS_FAILED
+  LedgerErrorCode error_code = 4;
+  string message = 5;
+}
+
+
+service LedgerService {
+  rpc ReserveFunds(ReserveRequest) returns (ReserveResponse);
+  rpc ConfirmTransaction(ConfirmRequest) returns (ConfirmResponse);
+  rpc CompensateTransaction(CompensateRequest) returns (CompensateResponse);
+}

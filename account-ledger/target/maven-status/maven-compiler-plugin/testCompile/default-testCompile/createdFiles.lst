@@ -1,0 +1,2 @@
+com\bank\financialengine\ledger\infrastructure\adapter\grpc\LedgerGrpcAdapterTest.class
+com\bank\financialengine\ledger\application\service\LedgerApplicationServiceTest.class
